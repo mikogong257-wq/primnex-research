@@ -1,0 +1,9 @@
+suite,schedules,initial,added,total
+ordinary,120,1,0,17
+one_cut,60,5,0,17
+histories,360,9,0,17
+all_audio,660,10,0,17
+all_panels,6600,13,0,17
+full,33000,13,4,17
+coarse,3960,12,4,17
+edges,3960,13,4,17

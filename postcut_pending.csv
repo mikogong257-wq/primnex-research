@@ -1,0 +1,10 @@
+arm,group,n,allow,refuse,fresh
+baseline,conflict,112,112,0,0
+baseline,renew,64,64,0,0
+baseline,ordinary,48,48,0,0
+settle,conflict,112,112,0,0
+settle,renew,64,64,0,0
+settle,ordinary,48,48,0,0
+guarded,conflict,112,0,112,0
+guarded,renew,64,64,0,64
+guarded,ordinary,48,48,0,0
