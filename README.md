@@ -10,6 +10,10 @@
 | OpenSky UX approval timing | Premature approvals in 112 constructed conflicts dropped from 112 to 0. The timing-only control remained at 112. | Scripted transcripts, virtual clock, no OS input |
 | Mandarin intent audit | 267 to 292 matches out of 384. Explicit approvals stayed at 0 out of 4. | Synthetic speech, aggregate reanalysis only |
 
+## New experiment · 27 December 2026
+
+[Audio interruption and repeated gestures / 断音与连续确认](INTERRUPTIONS.md) covers 33,000 virtual schedules per arm and a separate prompt check. Two independent implementations agree. After an active cut, premature approvals fell from 204/204 to 0/204. The button-only fallback still needs accessibility testing.
+
 ## Run locally
 
 Use Python 3.10+ and Node.js 24 on your PATH. No API keys, cloud models or package installation are needed for the core experiments. Use a disposable working copy.
@@ -19,6 +23,7 @@ python -B -X utf8 demo.py friday --step
 python -B -X utf8 demo.py opensky --step
 python -B -X utf8 run.py --check
 node check.cjs
+python -B check_gap.py
 ```
 
 The first two commands walk through the actual test modules. The check command recomputes the two executable studies and reanalyzes anonymous phrase counts. It exits on a mismatch. A PASS means the outputs match the released fixtures. It is not an assurance of real-world safety.
@@ -43,6 +48,6 @@ FRIDAY 是跨设备协作的核心项目，OpenSky UX 是桌面交互方向的�
 
 PRIMNEX develops FRIDAY. OpenSky UX is an independent adaptation of [Opensky by Saad Kamal and contributors](https://github.com/saadkamal/opensky). The frozen local review harness includes modified upstream fragments. Its baseline describes that snapshot only. See [upstream MIT notice](LICENSE.upstream). This release does not represent an upstream security assessment.
 
-Original code and documentation are available under the [MIT license](LICENSE). PRIMNEX releases its synthetic experimental tables and summaries (*.csv, speech.json) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit “PRIMNEX, FRIDAY and OpenSky UX offline experiments, v1.0, 2026”, link the repository and indicate changes. The same attribution license applies to our console recordings and stills. No rights to model weights, source audio or third-party branding are granted.
+Original code and documentation are available under the [MIT license](LICENSE). PRIMNEX releases its synthetic experimental tables and summaries (*.csv, speech.json, gap_counts.json) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit “PRIMNEX, FRIDAY and OpenSky UX offline experiments, v1.0, 2026”, link the repository and indicate changes. The same attribution license applies to our console recordings and stills. No rights to model weights, source audio or third-party branding are granted.
 
 AI tools assisted with experiment harnesses, release preparation, analysis and documentation. This repository contains research artifacts. No peer review, production deployment of the candidates or third-party endorsement is claimed.

@@ -1,0 +1,64 @@
+{
+  "events": [
+    {
+      "bad": 0,
+      "counts": [
+        11640,
+        4080,
+        3660,
+        3660,
+        6600,
+        3360
+      ],
+      "early": 204,
+      "fresh": 0,
+      "later": 78,
+      "n": 33000,
+      "ordinary": 120,
+      "refused": 0,
+      "repeat": 180,
+      "trace": "891aaecb7f7fd1246e9a5a6ffd04011dfce428e840a95cead5b891f83100eab6"
+    },
+    {
+      "bad": 0,
+      "counts": [
+        13668,
+        2412,
+        4068,
+        4380,
+        6600,
+        1872
+      ],
+      "early": 0,
+      "fresh": 180,
+      "later": 78,
+      "n": 33000,
+      "ordinary": 120,
+      "refused": 282,
+      "repeat": 0,
+      "trace": "863ee47040146d3aa06a6e3999041a8f96671d72e848ba8f307bb70adc78b99a"
+    }
+  ],
+  "labels": [
+    {
+      "correct": 0,
+      "duplicate": 0,
+      "foreign": 0,
+      "late": 48,
+      "n": 256,
+      "quiet": 64,
+      "readLater": 0,
+      "zh": 0
+    },
+    {
+      "correct": 192,
+      "duplicate": 0,
+      "foreign": 0,
+      "late": 0,
+      "n": 256,
+      "quiet": 64,
+      "readLater": 96,
+      "zh": 48
+    }
+  ]
+}
