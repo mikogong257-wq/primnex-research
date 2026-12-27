@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>PRIMNEX · Offline lab</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f6f1;color:#102626;font:22px Arial,'Microsoft YaHei';margin:0;padding:38px 64px}header,footer,.head,.metrics{display:flex;align-items:center;justify-content:space-between}header{height:56px;padding-bottom:22px;border-bottom:1px solid #afbfba}b{font-size:24px;letter-spacing:-1px}small,.mark,#progress,.num{font:17px Consolas,monospace;letter-spacing:1px}.mark{font-weight:bold;color:#00775e}i{display:inline-block;background:#ff5727;width:13px;height:13px;border-radius:50%;margin-right:12px}main{padding-top:32px}.head{color:#00775e}h1{font:700 53px 'Microsoft YaHei';margin:14px 0 9px;line-height:1.32}h2{font-size:27px;font-weight:400;margin:0 0 18px}p{font-size:23px;line-height:1.55;min-height:73px;margin:0;color:#405553}.metrics{gap:15px}.metric{border-radius:12px;flex:1;background:#e1ebe6;padding:18px 25px}.metric:first-child{background:#c6ebd7}strong{font-size:37px;display:block;margin-top:8px;letter-spacing:-1px}.trace{border-radius:12px;padding:21px 25px;background:#112b2c;color:#f1f7e7;height:88px;display:flex;align-items:center;gap:28px;font:20px Consolas,'Microsoft YaHei';margin-top:16px}.trace span{color:#a3dabe;font-size:15px}footer{margin-top:25px}button{border:0;border-radius:32px;padding:15px 32px;background:#123434;color:white;font-size:20px;cursor:pointer}button:disabled{background:#5b716d}#dots{display:flex;gap:6px}#dots div{height:6px;width:62px;background:#d1dcd6}#dots .on{background:#00775e}#dots .now{background:#fe5525}</style>
+<header><b><i></i>PRIMNEX</b><small>RESEARCH CONSOLE &nbsp; / &nbsp; OFFLINE</small></header>
+<main><div class="head"><div class="mark" id="project"></div><div id="progress"></div></div><h1></h1><h2></h2><p></p><div class="metrics"></div><div class="trace"><span>TRACE</span><div id="trace"></div></div></main>
+<footer><div id="dots"></div><small>隔离演示 · 合成输入 · 无真实设备操作</small><button>Next →</button></footer>
+<script>
+const el=s=>document.querySelector(s),put=(s,value)=>el(s).textContent=value;
+async function advance(){
+ const btn=el('button');btn.disabled=true;
+ const [project,i,n,state]=await window.nextStep();
+ const [zh,en,caption,metrics,trace]=state;
+ put('#project',project);put('#progress',('0'+i)+' / 0'+n);put('h1',zh);put('h2',en);put('p',caption);put('#trace',trace);
+ el('.metrics').replaceChildren(...metrics.map(([key,val])=>{const m=document.createElement('div');m.className='metric';let k=document.createElement('small'),v=document.createElement('strong');k.textContent=key;v.textContent=val;m.append(k,v);return m}));
+ el('#dots').replaceChildren(...Array.from({length:n},(_,j)=>{let d=document.createElement('div');d.className=j===i-1?'now':j<i?'on':'';return d}));
+ btn.textContent=i===n?'完成   ✓':'继续   →';btn.disabled=i===n;
+ document.body.dataset.step=i;
+}
+el('button').onclick=advance;
+</script></html>

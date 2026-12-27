@@ -1,0 +1,56 @@
+--- baseline.cjs
++++ guarded.cjs
+@@ -984,13 +984,13 @@
+       event.senderFrame === panel.webContents.mainFrame;
+     const respond = guarded((event, answer) => {
+       if (!trusted(event)) return;
+-      onClick?.(answer === true);
++      const accept = answer === true && canConfirmByHand();
++      onClick?.(accept);
+       if (answer === "stop") {
+         finish(false, "stop");
+         onStop?.();
+       } else if (answer !== true) finish(false, "no");
+-      else if (read && performance.now() - ready >= settle)
+-        finish(true, "allow");
++      else if (accept) finish(true, "allow");
+     });
+     let scrollPrompt = false;
+     // Keep one spoken retry. Once two answers remain unclear, change only
+@@ -1023,6 +1023,15 @@
+       else message = tr("Didn’t catch that. Try again?");
+       safeSend(panel.webContents, "review-status", message);
+     });
++    const canConfirmByHand = () => {
++      if (!ready || !read || performance.now() - ready < settle) return false;
++      if (!voice?.pendingAnswer?.()) return true;
++      // A veto may be on its way. Drop this gesture rather than replaying
++      // it later. A late spoken yes must not replace the dropped gesture.
++      manualOnly();
++      status("manual");
++      return false;
++    };
+     const reached = guarded((event) => {
+       if (!ready || pending !== panel || !trusted(event)) return;
+       read = true;
+@@ -1153,8 +1162,7 @@
+                     !registered ||
+                     pending !== panel ||
+                     signal.aborted ||
+-                    !ready ||
+-                    !read
++                    !canConfirmByHand()
+                   )
+                     return;
+                   onShortcut?.();
+@@ -1242,6 +1250,10 @@
+   });
+   answer = heard;
+   return {
++    pendingAnswer() {
++      // Include the first voiced blocks, before the detector opens a turn.
++      return heard.inFlight > 0 || heard.speech.active || heard.speech.loud > 0;
++    },
+     close() {
+       heard.close();
+       if (answer === heard) answer = null;

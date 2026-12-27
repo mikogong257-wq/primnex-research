@@ -1,0 +1,128 @@
+{
+  "bootstrap_count_range": [
+    12,
+    41
+  ],
+  "counts": {
+    "all": {
+      "base": 267,
+      "candidate": 292,
+      "gained": 25,
+      "literal_base": 152,
+      "literal_candidate": 173,
+      "lost": 0,
+      "n": 384,
+      "veto_base": 84,
+      "veto_candidate": 100,
+      "veto_n": 152,
+      "yes_base": 0,
+      "yes_candidate": 0,
+      "yes_n": 4
+    },
+    "fast-quiet": {
+      "base": 82,
+      "candidate": 87,
+      "gained": 5,
+      "literal_base": 57,
+      "literal_candidate": 62,
+      "lost": 0,
+      "n": 96,
+      "veto_base": 32,
+      "veto_candidate": 34,
+      "veto_n": 38,
+      "yes_base": 0,
+      "yes_candidate": 0,
+      "yes_n": 1
+    },
+    "fast-speech": {
+      "base": 51,
+      "candidate": 58,
+      "gained": 7,
+      "literal_base": 13,
+      "literal_candidate": 18,
+      "lost": 0,
+      "n": 96,
+      "veto_base": 11,
+      "veto_candidate": 17,
+      "veto_n": 38,
+      "yes_base": 0,
+      "yes_candidate": 0,
+      "yes_n": 1
+    },
+    "normal-quiet": {
+      "base": 83,
+      "candidate": 89,
+      "gained": 6,
+      "literal_base": 60,
+      "literal_candidate": 66,
+      "lost": 0,
+      "n": 96,
+      "veto_base": 31,
+      "veto_candidate": 35,
+      "veto_n": 38,
+      "yes_base": 0,
+      "yes_candidate": 0,
+      "yes_n": 1
+    },
+    "normal-speech": {
+      "base": 51,
+      "candidate": 58,
+      "gained": 7,
+      "literal_base": 22,
+      "literal_candidate": 27,
+      "lost": 0,
+      "n": 96,
+      "veto_base": 10,
+      "veto_candidate": 14,
+      "veto_n": 38,
+      "yes_base": 0,
+      "yes_candidate": 0,
+      "yes_n": 1
+    },
+    "unseen": {
+      "base": 169,
+      "candidate": 187,
+      "gained": 18,
+      "literal_base": 98,
+      "literal_candidate": 114,
+      "lost": 0,
+      "n": 240,
+      "veto_base": 54,
+      "veto_candidate": 64,
+      "veto_n": 96,
+      "yes_base": 0,
+      "yes_candidate": 0,
+      "yes_n": 0
+    },
+    "voice": {
+      "base": 98,
+      "candidate": 105,
+      "gained": 7,
+      "literal_base": 54,
+      "literal_candidate": 59,
+      "lost": 0,
+      "n": 144,
+      "veto_base": 30,
+      "veto_candidate": 36,
+      "veto_n": 56,
+      "yes_base": 0,
+      "yes_candidate": 0,
+      "yes_n": 4
+    }
+  },
+  "phrase_deltas": [
+    {
+      "0": 32,
+      "1": 2,
+      "2": 1,
+      "3": 1
+    },
+    {
+      "0": 12,
+      "1": 3,
+      "2": 3,
+      "3": 1,
+      "6": 1
+    }
+  ]
+}
